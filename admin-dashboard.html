@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Admin Dashboard - Bersantai</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="" name="keywords" />
+    <meta content="" name="description" />
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon" />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icon Font Stylesheet -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet" />
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet" />
+
+    <style>
+      .admin-sidebar {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      .admin-content {
+        background-color: #f8f9fa;
+        min-height: 100vh;
+      }
+      .stat-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+      }
+      .stat-card:hover {
+        transform: translateY(-5px);
+      }
+      .table-responsive {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      }
+      .nav-link.active {
+        background-color: rgba(255,255,255,0.2) !important;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container-fluid p-0">
+      <div class="row g-0">
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-2 admin-sidebar">
+          <div class="p-4">
+            <div class="text-center mb-4">
+              <div class="d-flex align-items-center justify-content-center text-white">
+                <div class="icon p-2 me-2">
+                  <img
+                    class="img-fluid"
+                    src="img/icon-deal.png"
+                    alt="Icon"
+                    style="width: 30px; height: 30px"
+                  />
+                </div>
+                <h4 class="m-0">Bersantai</h4>
+              </div>
+              <small class="text-white-50">Admin Dashboard</small>
+            </div>
+            
+            <nav class="nav flex-column">
+              <a class="nav-link text-white active" href="#" onclick="showSection('dashboard')">
+                <i class="fa fa-tachometer-alt me-2"></i>Dashboard
+              </a>
+              <a class="nav-link text-white" href="#" onclick="showSection('properties')">
+                <i class="fa fa-home me-2"></i>Properti
+              </a>
+              <a class="nav-link text-white" href="#" onclick="showSection('contacts')">
+                <i class="fa fa-envelope me-2"></i>Kontak
+              </a>
+              <a class="nav-link text-white" href="#" onclick="showSection('agents')">
+                <i class="fa fa-users me-2"></i>Agen
+              </a>
+              <a class="nav-link text-white" href="#" onclick="showSection('testimonials')">
+                <i class="fa fa-star me-2"></i>Testimoni
+              </a>
+              <hr class="text-white-50">
+              <a class="nav-link text-white" href="index.html">
+                <i class="fa fa-arrow-left me-2"></i>Kembali ke Website
+              </a>
+              <a class="nav-link text-white" href="#" onclick="logout()">
+                <i class="fa fa-sign-out-alt me-2"></i>Logout
+              </a>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10 admin-content">
+          <div class="p-4">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <h2 class="mb-0">Dashboard Admin</h2>
+                <small class="text-muted">Selamat datang kembali, Admin!</small>
+              </div>
+              <div class="d-flex align-items-center">
+                <span class="me-3">
+                  <i class="fa fa-calendar me-1"></i>
+                  <span id="currentDate"></span>
+                </span>
+                <div class="dropdown">
+                  <button class="btn btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                    <i class="fa fa-user-circle me-1"></i>Admin
+                  </button>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#"><i class="fa fa-user me-2"></i>Profile</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="fa fa-cog me-2"></i>Settings</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#" onclick="logout()"><i class="fa fa-sign-out-alt me-2"></i>Logout</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard-section">
+              <!-- Statistics Cards -->
+              <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                  <div class="stat-card p-4">
+                    <div class="d-flex align-items-center">
+                      <div class="flex-shrink-0">
+                        <div class="bg-primary text-white rounded-circle p-3">
+                          <i class="fa fa-home fa-2x"></i>
+                        </div>
+                      </div>
+                      <div class="flex-grow-1 ms-3">
+                        <h3 class="mb-0" id="totalProperties">12</h3>
+                        <p class="text-muted mb-0">Total Properti</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="stat-card p-4">
+                    <div class="d-flex align-items-center">
+                      <div class="flex-shrink-0">
+                        <div class="bg-success text-white rounded-circle p-3">
+                          <i class="fa fa-envelope fa-2x"></i>
+                        </div>
+                      </div>
+                      <div class="flex-grow-1 ms-3">
+                        <h3 class="mb-0" id="totalContacts">8</h3>
+                        <p class="text-muted mb-0">Pesan Masuk</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="stat-card p-4">
+                    <div class="d-flex align-items-center">
+                      <div class="flex-shrink-0">
+                        <div class="bg-warning text-white rounded-circle p-3">
+                          <i class="fa fa-users fa-2x"></i>
+                        </div>
+                      </div>
+                      <div class="flex-grow-1 ms-3">
+                        <h3 class="mb-0" id="totalAgents">4</h3>
+                        <p class="text-muted mb-0">Agen Aktif</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="stat-card p-4">
+                    <div class="d-flex align-items-center">
+                      <div class="flex-shrink-0">
+                        <div class="bg-info text-white rounded-circle p-3">
+                          <i class="fa fa-star fa-2x"></i>
+                        </div>
+                      </div>
+                      <div class="flex-grow-1 ms-3">
+                        <h3 class="mb-0" id="totalTestimonials">15</h3>
+                        <p class="text-muted mb-0">Testimoni</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recent Activities -->
+              <div class="row g-4">
+                <div class="col-md-8">
+                  <div class="table-responsive p-4">
+                    <h5 class="mb-3">Aktivitas Terbaru</h5>
+                    <table class="table table-hover">
+                      <thead>
+                        <tr>
+                          <th>Waktu</th>
+                          <th>Aktivitas</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody id="recentActivities">
+                        <tr>
+                          <td>10:30</td>
+                          <td>Pesan baru dari John Doe</td>
+                          <td><span class="badge bg-success">Baru</span></td>
+                        </tr>
+                        <tr>
+                          <td>09:15</td>
+                          <td>Properti "Villa Santai" diupdate</td>
+                          <td><span class="badge bg-info">Update</span></td>
+                        </tr>
+                        <tr>
+                          <td>08:45</td>
+                          <td>Agen baru ditambahkan</td>
+                          <td><span class="badge bg-primary">Tambah</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="stat-card p-4">
+                    <h5 class="mb-3">Quick Actions</h5>
+                    <div class="d-grid gap-2">
+                      <button class="btn btn-primary" onclick="showSection('properties'); document.getElementById('addPropertyBtn').click();">
+                        <i class="fa fa-plus me-2"></i>Tambah Properti
+                      </button>
+                      <button class="btn btn-outline-primary" onclick="showSection('contacts')">
+                        <i class="fa fa-envelope me-2"></i>Lihat Pesan
+                      </button>
+                      <button class="btn btn-outline-primary" onclick="showSection('agents')">
+                        <i class="fa fa-users me-2"></i>Kelola Agen
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Properties Section -->
+            <div id="properties-section" style="display: none;">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3>Kelola Properti</h3>
+                <button class="btn btn-primary" id="addPropertyBtn" data-bs-toggle="modal" data-bs-target="#propertyModal">
+                  <i class="fa fa-plus me-2"></i>Tambah Properti
+                </button>
+              </div>
+              <div class="table-responsive p-4">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>Gambar</th>
+                      <th>Nama</th>
+                      <th>Harga</th>
+                      <th>Tipe</th>
+                      <th>Status</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="propertiesTable">
+                    <!-- Properties will be loaded here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Contacts Section -->
+            <div id="contacts-section" style="display: none;">
+              <h3 class="mb-4">Pesan Kontak</h3>
+              <div class="table-responsive p-4">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>Tanggal</th>
+                      <th>Nama</th>
+                      <th>Email</th>
+                      <th>Subjek</th>
+                      <th>Status</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="contactsTable">
+                    <!-- Contacts will be loaded here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Agents Section -->
+            <div id="agents-section" style="display: none;">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3>Kelola Agen</h3>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#agentModal">
+                  <i class="fa fa-plus me-2"></i>Tambah Agen
+                </button>
+              </div>
+              <div class="row g-4" id="agentsGrid">
+                <!-- Agents will be loaded here -->
+              </div>
+            </div>
+
+            <!-- Testimonials Section -->
+            <div id="testimonials-section" style="display: none;">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3>Kelola Testimoni</h3>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#testimonialModal">
+                  <i class="fa fa-plus me-2"></i>Tambah Testimoni
+                </button>
+              </div>
+              <div class="row g-4" id="testimonialsGrid">
+                <!-- Testimonials will be loaded here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Property Modal -->
+    <div class="modal fade" id="propertyModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Tambah/Edit Properti</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <form id="propertyForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Nama Properti</label>
+                  <input type="text" class="form-control" id="propertyName" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Harga</label>
+                  <input type="text" class="form-control" id="propertyPrice" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Tipe</label>
+                  <select class="form-select" id="propertyType" required>
+                    <option value="">Pilih Tipe</option>
+                    <option value="Home">Home</option>
+                    <option value="Villa">Villa</option>
+                    <option value="Apartment">Apartment</option>
+                    <option value="Office">Office</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Status</label>
+                  <select class="form-select" id="propertyStatus" required>
+                    <option value="">Pilih Status</option>
+                    <option value="Dijual">Dijual</option>
+                    <option value="Disewakan">Disewakan</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Alamat</label>
+                  <textarea class="form-control" id="propertyAddress" rows="2" required></textarea>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Luas (Sqft)</label>
+                  <input type="number" class="form-control" id="propertySize" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Kamar Tidur</label>
+                  <input type="number" class="form-control" id="propertyBedrooms" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Kamar Mandi</label>
+                  <input type="number" class="form-control" id="propertyBathrooms" required>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-primary" onclick="saveProperty()">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Initialize dashboard
+      document.addEventListener('DOMContentLoaded', function() {
+        updateCurrentDate();
+        loadDashboardData();
+        showSection('dashboard');
+      });
+
+      function updateCurrentDate() {
+        const now = new Date();
+        const options = { 
+          weekday: 'long', 
+          year: 'numeric', 
+          month: 'long', 
+          day: 'numeric' 
+        };
+        document.getElementById('currentDate').textContent = now.toLocaleDateString('id-ID', options);
+      }
+
+      function showSection(sectionName) {
+        // Hide all sections
+        const sections = ['dashboard', 'properties', 'contacts', 'agents', 'testimonials'];
+        sections.forEach(section => {
+          document.getElementById(section + '-section').style.display = 'none';
+        });
+
+        // Show selected section
+        document.getElementById(sectionName + '-section').style.display = 'block';
+
+        // Update active nav link
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.classList.remove('active');
+        });
+        event.target.classList.add('active');
+
+        // Load section data
+        switch(sectionName) {
+          case 'properties':
+            loadProperties();
+            break;
+          case 'contacts':
+            loadContacts();
+            break;
+          case 'agents':
+            loadAgents();
+            break;
+          case 'testimonials':
+            loadTestimonials();
+            break;
+        }
+      }
+
+      function loadDashboardData() {
+        // Load statistics from localStorage
+        const properties = JSON.parse(localStorage.getItem('properties') || '[]');
+        const contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+        const agents = JSON.parse(localStorage.getItem('agents') || '[]');
+        const testimonials = JSON.parse(localStorage.getItem('testimonials') || '[]');
+
+        document.getElementById('totalProperties').textContent = properties.length || 6;
+        document.getElementById('totalContacts').textContent = contacts.length || 3;
+        document.getElementById('totalAgents').textContent = agents.length || 4;
+        document.getElementById('totalTestimonials').textContent = testimonials.length || 8;
+      }
+
+      function loadProperties() {
+        const properties = JSON.parse(localStorage.getItem('properties') || '[]');
+        const defaultProperties = [
+          {
+            id: 1,
+            name: 'Golden Residence',
+            price: 'Rp 2.500.000.000',
+            type: 'Home',
+            status: 'Dijual',
+            image: 'img/property-1.jpg'
+          },
+          {
+            id: 2,
+            name: 'Villa Santai Bali',
+            price: 'Rp 1.250.000/malam',
+            type: 'Villa',
+            status: 'Disewakan',
+            image: 'img/property-2.jpg'
+          }
+        ];
+
+        const allProperties = properties.length > 0 ? properties : defaultProperties;
+        const tbody = document.getElementById('propertiesTable');
+        tbody.innerHTML = '';
+
+        allProperties.forEach(property => {
+          tbody.innerHTML += `
+            <tr>
+              <td><img src="${property.image}" alt="${property.name}" style="width: 50px; height: 50px; object-fit: cover;" class="rounded"></td>
+              <td>${property.name}</td>
+              <td>${property.price}</td>
+              <td><span class="badge bg-primary">${property.type}</span></td>
+              <td><span class="badge bg-success">${property.status}</span></td>
+              <td>
+                <button class="btn btn-sm btn-outline-primary me-1" onclick="editProperty(${property.id})">
+                  <i class="fa fa-edit"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger" onclick="deleteProperty(${property.id})">
+                  <i class="fa fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+      }
+
+      function loadContacts() {
+        const contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+        const tbody = document.getElementById('contactsTable');
+        tbody.innerHTML = '';
+
+        if (contacts.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="text-center">Belum ada pesan kontak</td></tr>';
+          return;
+        }
+
+        contacts.forEach(contact => {
+          const date = new Date(contact.timestamp).toLocaleDateString('id-ID');
+          tbody.innerHTML += `
+            <tr>
+              <td>${date}</td>
+              <td>${contact.name}</td>
+              <td>${contact.email}</td>
+              <td>${contact.subject}</td>
+              <td><span class="badge bg-warning">Baru</span></td>
+              <td>
+                <button class="btn btn-sm btn-outline-primary me-1" onclick="viewContact(${contact.id})">
+                  <i class="fa fa-eye"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger" onclick="deleteContact(${contact.id})">
+                  <i class="fa fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+      }
+
+      function loadAgents() {
+        const agents = JSON.parse(localStorage.getItem('agents') || '[]');
+        const defaultAgents = [
+          { id: 1, name: 'John Doe', position: 'Senior Property Agent', image: 'img/team-1.jpg' },
+          { id: 2, name: 'Jane Smith', position: 'Property Consultant', image: 'img/team-2.jpg' },
+          { id: 3, name: 'Alice Johnson', position: 'Real Estate Advisor', image: 'img/team-3.jpg' },
+          { id: 4, name: 'Robert Brown', position: 'Property Expert', image: 'img/team-4.jpg' }
+        ];
+
+        const allAgents = agents.length > 0 ? agents : defaultAgents;
+        const grid = document.getElementById('agentsGrid');
+        grid.innerHTML = '';
+
+        allAgents.forEach(agent => {
+          grid.innerHTML += `
+            <div class="col-md-6 col-lg-4">
+              <div class="stat-card p-4 text-center">
+                <img src="${agent.image}" alt="${agent.name}" class="rounded-circle mb-3" style="width: 80px; height: 80px; object-fit: cover;">
+                <h5>${agent.name}</h5>
+                <p class="text-muted">${agent.position}</p>
+                <div>
+                  <button class="btn btn-sm btn-outline-primary me-1" onclick="editAgent(${agent.id})">
+                    <i class="fa fa-edit"></i>
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger" onclick="deleteAgent(${agent.id})">
+                    <i class="fa fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      function loadTestimonials() {
+        const testimonials = JSON.parse(localStorage.getItem('testimonials') || '[]');
+        const defaultTestimonials = [
+          { id: 1, name: 'Sarah Johnson', position: 'Pengusaha', message: 'Layanan yang sangat memuaskan!', image: 'img/testimonial-1.jpg' },
+          { id: 2, name: 'Markus Tan', position: 'Manajer Pemasaran', message: 'Proses yang sangat lancar dan transparan.', image: 'img/testimonial-2.jpg' },
+          { id: 3, name: 'Lia Amara', position: 'Desainer Interior', message: 'Saya sangat merekomendasikan layanan ini.', image: 'img/testimonial-3.jpg' }
+        ];
+
+        const allTestimonials = testimonials.length > 0 ? testimonials : defaultTestimonials;
+        const grid = document.getElementById('testimonialsGrid');
+        grid.innerHTML = '';
+
+        allTestimonials.forEach(testimonial => {
+          grid.innerHTML += `
+            <div class="col-md-6 col-lg-4">
+              <div class="stat-card p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <img src="${testimonial.image}" alt="${testimonial.name}" class="rounded-circle me-3" style="width: 50px; height: 50px; object-fit: cover;">
+                  <div>
+                    <h6 class="mb-0">${testimonial.name}</h6>
+                    <small class="text-muted">${testimonial.position}</small>
+                  </div>
+                </div>
+                <p class="mb-3">"${testimonial.message}"</p>
+                <div>
+                  <button class="btn btn-sm btn-outline-primary me-1" onclick="editTestimonial(${testimonial.id})">
+                    <i class="fa fa-edit"></i>
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger" onclick="deleteTestimonial(${testimonial.id})">
+                    <i class="fa fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      function saveProperty() {
+        const property = {
+          id: Date.now(),
+          name: document.getElementById('propertyName').value,
+          price: document.getElementById('propertyPrice').value,
+          type: document.getElementById('propertyType').value,
+          status: document.getElementById('propertyStatus').value,
+          address: document.getElementById('propertyAddress').value,
+          size: document.getElementById('propertySize').value,
+          bedrooms: document.getElementById('propertyBedrooms').value,
+          bathrooms: document.getElementById('propertyBathrooms').value,
+          image: 'img/property-1.jpg' // Default image
+        };
+
+        const properties = JSON.parse(localStorage.getItem('properties') || '[]');
+        properties.push(property);
+        localStorage.setItem('properties', JSON.stringify(properties));
+
+        // Close modal and refresh
+        const modal = bootstrap.Modal.getInstance(document.getElementById('propertyModal'));
+        modal.hide();
+        document.getElementById('propertyForm').reset();
+        loadProperties();
+        loadDashboardData();
+
+        alert('Properti berhasil ditambahkan!');
+      }
+
+      function deleteProperty(id) {
+        if (confirm('Apakah Anda yakin ingin menghapus properti ini?')) {
+          const properties = JSON.parse(localStorage.getItem('properties') || '[]');
+          const filtered = properties.filter(p => p.id !== id);
+          localStorage.setItem('properties', JSON.stringify(filtered));
+          loadProperties();
+          loadDashboardData();
+        }
+      }
+
+      function deleteContact(id) {
+        if (confirm('Apakah Anda yakin ingin menghapus pesan ini?')) {
+          const contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+          const filtered = contacts.filter(c => c.id !== id);
+          localStorage.setItem('contacts', JSON.stringify(filtered));
+          loadContacts();
+          loadDashboardData();
+        }
+      }
+
+      function viewContact(id) {
+        const contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+        const contact = contacts.find(c => c.id === id);
+        if (contact) {
+          alert(`Pesan dari: ${contact.name}\nEmail: ${contact.email}\nSubjek: ${contact.subject}\nPesan: ${contact.message}`);
+        }
+      }
+
+      function logout() {
+        if (confirm('Apakah Anda yakin ingin logout?')) {
+          window.location.href = 'index.html';
+        }
+      }
+
+      // Placeholder functions for edit operations
+      function editProperty(id) { alert('Fitur edit akan segera tersedia'); }
+      function editAgent(id) { alert('Fitur edit akan segera tersedia'); }
+      function editTestimonial(id) { alert('Fitur edit akan segera tersedia'); }
+      function deleteAgent(id) { alert('Fitur hapus akan segera tersedia'); }
+      function deleteTestimonial(id) { alert('Fitur hapus akan segera tersedia'); }
+    </script>
+  </body>
+</html>
